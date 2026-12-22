@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polarcert"
+version = "0.1.0"
+description = "Spectral bounds and precision selection for polynomial polar iterations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+cpu = ["scipy>=1.12", "clarabel==0.11.1", "psutil>=5.9"]
+
+[project.scripts]
+polarcert = "polarcert.__main__:main"
+
+[tool.setuptools]
+packages = ["polarcert"]
+
+[tool.setuptools.package-data]
+polarcert = ["original.json","UPSTREAM_LICENSE.txt"]
